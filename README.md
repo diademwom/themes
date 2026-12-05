@@ -4,6 +4,7 @@ The source of the Diadem themes, one folder per theme under `themes/<id>/`. Ever
 
 | Theme | Modes | What it looks like |
 |---|---|---|
+| [`little-laser`](themes/little-laser) | dark, light | Lidarr's green with laser cyan and violet (errors in magenta, never red), over a subtle backdrop of laser beams fanning across the page and the faint grooves of a record. |
 | [`true-dark`](themes/true-dark) | one look | Pure black with Calomir's crimson accent, for OLED screens and dark rooms. Adapted from Calomir V2's True Dark. |
 
 Calomir's own `calomir` theme is built into Calomir, and Rawn syncs its copy from there; it doesn't live here.
