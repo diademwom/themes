@@ -341,6 +341,16 @@
               "$type": "string",
               "$value": "cover"
             }
+          },
+          "card": {
+            "glass": {
+              "$type": "string",
+              "$value": "frosted"
+            },
+            "glass-opacity": {
+              "$type": "string",
+              "$value": "85"
+            }
           }
         }
       ]

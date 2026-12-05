@@ -5,7 +5,7 @@
 //        hidden base copied into scripts/calomir/ (npm run sync:calomir): the folder and gemstone.json rules, the
 //        bundle reader (size, images, SVG safety), every required token with the right type and nothing else
 //        (only the backdrop and icon tokens may be left out), and WCAG AA contrast in every mode, including against
-//        the backdrop gradient. One check goes beyond Calomir's: text on selected items (selection-contrast.mjs),
+//        the backdrop gradient and on glass cards. One check goes beyond Calomir's: text on selected items (selection-contrast.mjs),
 //        which Calomir's contract doesn't cover yet. Exits 1 if any theme fails.
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -13,6 +13,7 @@ import { ThemeEngine } from "@diademwom/theme-engine";
 import { readThemeBundle } from "@diademwom/theme-engine/bundle";
 import { buildBundle } from "./bundle.mjs";
 import { BASE_THEME, baseTheme, OPTIONAL_TOKENS } from "./calomir/base-theme.js";
+import { glassContrastProblems } from "./calomir/card-glass.js";
 import { themeContract } from "./calomir/theme-contract.js";
 import { SELECTION_MINIMUM, selectionContrast } from "./selection-contrast.mjs";
 import { listThemes } from "./themes.mjs";
@@ -70,6 +71,9 @@ async function checkTheme(engine, theme) {
   if (blocking.length > 0) return { problems: blocking.map(describe), warnings: own.warnings.map(describe) };
   const result = await engine.validate(name, document, { ...options, extends: BASE_THEME });
   if (!result.ok) return { problems: result.errors.map(describe), warnings: result.warnings.map(describe) };
+  // Glass cards: text must stay readable on the translucent card over the backdrop (as Calomir's catalog checks).
+  const glass = glassContrastProblems(result.theme);
+  if (glass.length > 0) return { problems: glass.map(describe), warnings: result.warnings.map(describe) };
   // Stricter than Calomir: selected items must be readable too (see selection-contrast.mjs).
   const unreadable = selectionContrast(result.theme)
     .filter((r) => r.ratio < SELECTION_MINIMUM)

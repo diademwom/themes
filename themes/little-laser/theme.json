@@ -341,6 +341,16 @@
               "$type": "string",
               "$value": "cover"
             }
+          },
+          "card": {
+            "glass": {
+              "$type": "string",
+              "$value": "tinted"
+            },
+            "glass-opacity": {
+              "$type": "string",
+              "$value": "80"
+            }
           }
         }
       ]
@@ -634,6 +644,11 @@
             "brand": {
               "logo": {
                 "$value": "light"
+              }
+            },
+            "card": {
+              "glass": {
+                "$value": "solid"
               }
             }
           }
