@@ -3,7 +3,8 @@
 //          with the CSS Calomir would generate for it (backdrop image and gradient included). Open it in a browser
 //          to judge how a theme looks; `npm run check` only says whether Calomir would accept it.
 // Usage: npm run preview -- little-laser
-// Notes: Uses the same engine setup as check.mjs. The theme's images are copied next to the page and the CSS
+// Notes: Mirrors how Calomir's styles.css uses the tokens (links in accent; the active nav entry and active pill on an
+//        accent-soft background with text-primary). Uses the same engine setup as check.mjs. The theme's images are copied next to the page and the CSS
 //        points at them. The mock only uses the theme's tokens, so it's a sketch of Calomir, not Calomir itself.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -59,6 +60,7 @@ const pane = (mode) => `
       <div class="bar"><i></i></div>
       <p><button class="primary">Request</button> <button>Details</button> <a class="link">Open link</a></p></div>
     <div class="card"><h2>Calendar</h2>
+      <p class="tabs"><a class="tab">Week</a> <a class="tab active">Month</a> <a class="tab">Agenda</a></p>
       <p><span class="badge ok">Done</span> <span class="badge info">Upcoming</span> <span class="badge warn">Missing</span> <span class="badge bad">Failed</span></p>
       <label class="secondary">Search</label><input value="Focused input" class="focus"><p class="muted">Hint text in the muted colour.</p></div>
   </main>
@@ -71,13 +73,14 @@ ${css}
 body{margin:0;display:grid;grid-template-columns:repeat(${modes.length},1fr);font:15px/1.45 system-ui,sans-serif}
 .page{min-height:100vh;background-color:var(--color-background);background-image:var(--backdrop-layers);background-repeat:var(--backdrop-repeat);background-size:var(--backdrop-size);background-position:var(--backdrop-position);color:var(--color-text-primary)}
 header{display:flex;gap:24px;align-items:center;padding:12px 20px;background:var(--color-surface-raised);border-bottom:1px solid var(--color-border-subtle)}
-nav{display:flex;gap:14px;flex:1}nav a{color:var(--color-text-secondary)}nav a.on{color:var(--color-accent-soft);font-weight:600}
+nav{display:flex;gap:6px;flex:1}nav a{color:var(--color-text-primary);padding:6px 10px;border-radius:var(--radius-control)}nav a.on{background:var(--color-accent-soft)}
+.tabs{display:flex;gap:6px;margin:0 0 10px}.tab{padding:6px 12px;border-radius:999px;border:1px solid var(--color-border-subtle);color:var(--color-text-primary)}.tab.active{background:var(--color-accent-soft);border-color:var(--color-accent)}
 main{display:grid;gap:18px;padding:28px;max-width:560px}
 .card{background:var(--color-surface);border:1px solid var(--color-border-subtle);border-radius:var(--radius-card);box-shadow:var(--shadow-raised);padding:16px 18px}
 h2{margin:0 0 6px;font-size:17px}.secondary{color:var(--color-text-secondary);margin:2px 0}.muted{color:var(--color-text-muted);margin:2px 0}
 .bar{height:6px;border-radius:3px;background:var(--color-surface-strong);margin:10px 0}.bar i{display:block;width:50%;height:100%;border-radius:3px;background:var(--color-accent)}
 button{font:inherit;border-radius:var(--radius-control);padding:7px 14px;border:1px solid var(--color-border-strong);background:var(--color-surface-strong);color:var(--color-text-primary)}
-button.primary{background:var(--color-accent);color:var(--color-on-accent);border-color:transparent;font-weight:600}.link{color:var(--color-accent-soft);margin-left:8px}
+button.primary{background:var(--color-accent);color:var(--color-on-accent);border-color:transparent;font-weight:600}.link{color:var(--color-accent);margin-left:8px}
 .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px}
 .ok{background:var(--color-success-soft);color:var(--color-success)}.info{background:var(--color-info-soft);color:var(--color-info)}
 .warn{background:var(--color-warning-soft);color:var(--color-warning)}.bad{background:var(--color-danger-soft);color:var(--color-danger)}

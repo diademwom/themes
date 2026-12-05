@@ -5,7 +5,8 @@
 //        hidden base copied into scripts/calomir/ (npm run sync:calomir): the folder and gemstone.json rules, the
 //        bundle reader (size, images, SVG safety), every required token with the right type and nothing else
 //        (only the backdrop and icon tokens may be left out), and WCAG AA contrast in every mode, including against
-//        the backdrop gradient. Exits 1 if any theme fails.
+//        the backdrop gradient. One check goes beyond Calomir's: text on selected items (selection-contrast.mjs),
+//        which Calomir's contract doesn't cover yet. Exits 1 if any theme fails.
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { ThemeEngine } from "@diademwom/theme-engine";
@@ -13,6 +14,7 @@ import { readThemeBundle } from "@diademwom/theme-engine/bundle";
 import { buildBundle } from "./bundle.mjs";
 import { BASE_THEME, baseTheme, OPTIONAL_TOKENS } from "./calomir/base-theme.js";
 import { themeContract } from "./calomir/theme-contract.js";
+import { SELECTION_MINIMUM, selectionContrast } from "./selection-contrast.mjs";
 import { listThemes } from "./themes.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -66,6 +68,11 @@ async function checkTheme(engine, theme) {
   if (blocking.length > 0) return { problems: blocking.map(describe), warnings: own.warnings.map(describe) };
   const result = await engine.validate(theme.id, document, { ...options, extends: BASE_THEME });
   if (!result.ok) return { problems: result.errors.map(describe), warnings: result.warnings.map(describe) };
+  // Stricter than Calomir: selected items must be readable too (see selection-contrast.mjs).
+  const unreadable = selectionContrast(result.theme)
+    .filter((r) => r.ratio < SELECTION_MINIMUM)
+    .map((r) => `selected items (nav, tabs, pills): color.text-primary on color.accent-soft over ${r.under} is ${r.ratio.toFixed(2)}:1 in ${r.variant}; needs ${SELECTION_MINIMUM}:1. Calomir uses accent-soft as a background, so make it a translucent tint of the accent.`);
+  if (unreadable.length > 0) return { problems: unreadable, warnings: result.warnings.map(describe) };
   return { problems: [], warnings: result.warnings.map(describe), modes: modesOf(document), size: bytes.length };
 }
 
@@ -91,6 +98,6 @@ for (const theme of themes) {
   for (const warning of warnings) console.warn(`    warning: ${warning}`);
 }
 if (failed > 0) {
-  console.error(`${failed} of ${themes.length} theme(s) would be refused by Calomir.`);
+  console.error(`${failed} of ${themes.length} theme(s) failed (Calomir's install checks, or the selected-items check).`);
   process.exit(1);
 }
