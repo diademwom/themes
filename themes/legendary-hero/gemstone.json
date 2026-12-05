@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "title": "Legendary Hero",
+  "description": "Gold and a hero's green over forest night or parchment, with three golden triangles faintly tinted red, blue and green in a subtle backdrop. Dark and light modes.",
+  "requires": { "calomir": "1.1.0-alpha.2" }
+}

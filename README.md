@@ -4,6 +4,7 @@ The source of the Diadem themes, one folder per theme under `themes/<id>/`. Ever
 
 | Theme | Modes | What it looks like |
 |---|---|---|
+| [`legendary-hero`](themes/legendary-hero) | dark, light | Gold and a hero's green over forest night or parchment. A subtle backdrop of three golden triangles, faintly tinted red, blue and green, which the status colours echo. |
 | [`little-laser`](themes/little-laser) | dark, light | Lidarr's green with laser cyan and violet (errors in magenta, never red), over a subtle backdrop of laser beams fanning across the page and the faint grooves of a record. |
 | [`true-dark`](themes/true-dark) | one look | Pure black with Calomir's crimson accent, for OLED screens and dark rooms. Adapted from Calomir V2's True Dark. |
 
@@ -15,9 +16,10 @@ Calomir's own `calomir` theme is built into Calomir, and Rawn syncs its copy fro
 npm install
 npm run check      # run Calomir's install checks on every theme
 npm run package    # write dist/<id>-<version>.zip
+npm run preview -- true-dark   # write dist/preview/true-dark.html: a mock dashboard in each mode
 ```
 
-`npm run check -- true-dark` checks just one. A zip from `dist/` can be installed in Calomir under **Settings → Appearance → Themes → Install a theme** to try it out.
+`npm run check -- true-dark` checks just one. The preview uses the CSS Calomir would generate for the theme, backdrop included, so it shows how a theme looks; the check only says whether Calomir would accept it. A zip from `dist/` can be installed in Calomir under **Settings → Appearance → Themes → Install a theme** to try it out.
 
 `npm run check` runs exactly what Calomir runs when a theme is installed: the bundle reader (sizes, allowed files, image and SVG safety), every required token with the right type and nothing extra (only the backdrop and icon tokens may be left out), and WCAG AA contrast (4.5:1) in every mode, including against the backdrop. It uses Calomir's token contract and hidden base theme, copied into [`scripts/calomir/`](scripts/calomir) by `npm run sync:calomir`.
 

@@ -8,6 +8,7 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "package": "node scripts/package.mjs",
+    "preview": "node scripts/preview.mjs",
     "publish:rawn": "node scripts/publish-to-rawn.mjs",
     "sync:calomir": "node scripts/sync-calomir.mjs"
   },
