@@ -1,0 +1,25 @@
+Themes in this repository
+=========================
+
+Unless a theme states otherwise in its own folder, the themes in this repository
+are licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0):
+
+    https://creativecommons.org/licenses/by/4.0/
+    Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers:
+
+  - themes/**   theme documents (theme.json), their images and icons, and their
+                gemstone.json descriptions
+
+They are published unchanged into Rawn's packages/themes/, under the same licence.
+
+You may share and adapt them for any purpose, including commercially, as long as
+you give appropriate credit ("Shalar / Rawn"), link to the licence, and indicate
+if changes were made.
+
+Code (scripts, workflows and tooling) is licensed under the MIT License in
+LICENSE.
+
+Copyright (c) 2026 Shalar

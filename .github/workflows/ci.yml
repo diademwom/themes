@@ -1,0 +1,99 @@
+# Checks every push and pull request: every theme goes through Calomir's own install checks (scripts/calomir/).
+# On main, then publishes each theme whose gemstone.json version went up to the Rawn repository, whose own workflow
+# signs it and puts it on GitHub Pages.
+# Needs: the same diademwom GitHub App the widgets repository uses, installed on Rawn with Contents: read and write.
+#        Its app ID goes in the RAWN_APP_ID secret and its private key in the RAWN_APP_PRIVATE_KEY secret (repository
+#        or organisation secrets). A push made with an app token starts Rawn's publish workflow (one made with this
+#        workflow's own GITHUB_TOKEN wouldn't).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: themes
+          path: dist/
+
+  # Warns (without failing) when Calomir's theme contract on main differs from the copy in scripts/calomir/,
+  # so the checks here don't silently fall behind what Calomir enforces.
+  calomir-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: Shalar/Calomir
+          path: calomir
+          sparse-checkout: |
+            package.json
+            src/themes
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: |
+          node scripts/sync-calomir.mjs calomir || true
+          if ! git diff --quiet -- scripts/calomir ':!scripts/calomir/source.json'; then
+            git --no-pager diff --stat -- scripts/calomir
+            echo "::warning title=Calomir's theme contract changed::Run npm run sync:calomir -- ../Calomir, check the themes, and commit scripts/calomir/."
+          fi
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-to-rawn
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.RAWN_APP_ID }}
+          private-key: ${{ secrets.RAWN_APP_PRIVATE_KEY }}
+          owner: diademwom
+          repositories: Rawn
+          permission-contents: write
+      - uses: actions/checkout@v5
+        with:
+          repository: diademwom/Rawn
+          token: ${{ steps.app.outputs.token }}
+          path: rawn
+      - id: copy
+        run: node scripts/publish-to-rawn.mjs rawn
+      - if: steps.copy.outputs.published != ''
+        working-directory: rawn
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BOT: ${{ steps.app.outputs.app-slug }}[bot]
+        run: |
+          git config user.name "$BOT"
+          git config user.email "$(gh api "/users/$BOT" --jq .id)+$BOT@users.noreply.github.com"
+          git add packages/themes
+          git commit -m "Publish ${{ steps.copy.outputs.published }}" -m "From diademwom/themes@${{ github.sha }}"
+          git push origin HEAD:main

@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "title": "True Dark",
+  "description": "Pure black with Calomir's crimson accent, for OLED screens and dark rooms. One look (no light mode), adapted from Calomir V2's True Dark.",
+  "requires": { "calomir": "1.1.0-alpha.2" }
+}
