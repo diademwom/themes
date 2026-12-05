@@ -5,8 +5,8 @@
 // Notes: The folder is copied as is: Rawn's build zips everything but gemstone.json, and reads the version, title,
 //        description and `requires` (the oldest Calomir the theme works with) from gemstone.json for its index.
 //        Only a raised version is published, so ordinary commits never change what admins install. A version lower
-//        than Rawn's fails the run (someone went backwards). Rawn's `calomir` theme is synced from Calomir itself and
-//        is never touched here. With GITHUB_OUTPUT set (in CI), writes `published=<ids>` for the commit message.
+//        than Rawn's fails the run (someone went backwards). Rawn's `calomir` theme is published from here too
+//        (themes/calomir/). With GITHUB_OUTPUT set (in CI), writes `published=<ids>` for the commit message.
 import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { compareVersions, listThemes } from "./themes.mjs";

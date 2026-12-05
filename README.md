@@ -4,11 +4,12 @@ The source of the Diadem themes, one folder per theme under `themes/<id>/`. Ever
 
 | Theme | Modes | What it looks like |
 |---|---|---|
+| [`calomir`](themes/calomir) | dark, light | Calomir's default theme, with the Calomir logo as its icon. The published copy for repositories; Calomir instances use their built-in one. |
 | [`legendary-hero`](themes/legendary-hero) | dark, light | Gold and a hero's green over forest night or parchment. A subtle backdrop of three golden triangles, faintly tinted red, blue and green, which the status colours echo. |
 | [`little-laser`](themes/little-laser) | dark, light | Lidarr's green with laser cyan and violet (errors in magenta, never red), over a subtle backdrop of laser beams fanning across the page and the faint grooves of a record. |
 | [`true-dark`](themes/true-dark) | one look | Pure black with Calomir's crimson accent, for OLED screens and dark rooms. Adapted from Calomir V2's True Dark. |
 
-Calomir's own `calomir` theme is built into Calomir, and Rawn syncs its copy from there; it doesn't live here.
+`calomir` is Calomir's default theme, maintained here as Rawn's published copy. Calomir itself ships it built in and can't replace that one from a repository, so a change here reaches other apps and Rawn's index, not Calomir's built-in theme (keep the two in step by hand).
 
 ## Working on a theme
 
@@ -27,7 +28,7 @@ How themes work (tokens, modes, backdrops, icons, bundles) is in Calomir's [docs
 
 ## Adding a theme
 
-1. Create `themes/<id>/` (the id is 1 to 64 of `a-z 0-9 - _`, and not `calomir`) with:
+1. Create `themes/<id>/` (the id is 1 to 64 of `a-z 0-9 - _`, and not `calomir-base`) with:
    - `theme.json`: the theme, in the DTCG format Calomir uses;
    - optionally its images: `backdrop`, `backdrop-dark`, `backdrop-light` (`.svg`, `.png`, `.jpg`, `.webp`) and `icon`, `icon-dark`, `icon-light` (`.svg`, `.png`, `.webp`). Nothing else may be in the folder;
    - `gemstone.json`: `version`, `title`, an optional `description`, and `requires` with the oldest Calomir the theme works with, e.g. `{ "calomir": "1.1.0-alpha.2" }` (the first version that installs themes from a repository). Calomir shows the theme as incompatible on anything older.
@@ -58,4 +59,4 @@ This repository has two licences, like Rawn:
 - **Code** (the scripts and workflows) is under the [MIT License](LICENSE).
 - **Themes** (everything under `themes/`) are under [CC BY 4.0](LICENSE-ASSETS), unless a theme's own folder says otherwise. Credit them as "Shalar / Rawn".
 
-`scripts/calomir/` is generated from [Calomir](https://github.com/Shalar/Calomir) (AGPL-3.0-or-later) and used only to check themes; its author relicenses these copies under the MIT License.
+`scripts/calomir/` is generated from [Calomir](https://github.com/Shalar/Calomir) (AGPL-3.0-or-later) and used only to check themes; its author relicenses these copies under the MIT License. The `calomir` theme and the Calomir logo (`themes/calomir/icon-*.svg`) also come from Calomir; their author relicenses them under CC BY 4.0, as in Rawn.

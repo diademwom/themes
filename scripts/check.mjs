@@ -60,13 +60,15 @@ async function checkTheme(engine, theme) {
     return { problems: ["theme.json isn't valid JSON."], warnings: [] };
   }
   // On its own, the theme may only lack the optional tokens; the base fills those in (as in Calomir).
+  // The `calomir` theme shares its name with Calomir's protected built-in, so it's checked under another name.
+  const name = engine.isProtected(theme.id) ? `${theme.id}-candidate` : theme.id;
   const options = { file: `${theme.id}.json`, images: bundle.images };
-  const own = await engine.validate(theme.id, document, options);
+  const own = await engine.validate(name, document, options);
   const blocking = own.ok
     ? []
     : own.errors.filter((e) => !(e.code === "missing-token" && e.tokenPath !== undefined && OPTIONAL_TOKENS.has(e.tokenPath)));
   if (blocking.length > 0) return { problems: blocking.map(describe), warnings: own.warnings.map(describe) };
-  const result = await engine.validate(theme.id, document, { ...options, extends: BASE_THEME });
+  const result = await engine.validate(name, document, { ...options, extends: BASE_THEME });
   if (!result.ok) return { problems: result.errors.map(describe), warnings: result.warnings.map(describe) };
   // Stricter than Calomir: selected items must be readable too (see selection-contrast.mjs).
   const unreadable = selectionContrast(result.theme)
