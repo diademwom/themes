@@ -1,0 +1,360 @@
+{
+  "version": "2025.10",
+  "name": "Make It So",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "color": {
+            "$type": "color",
+            "background": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "alpha": 1
+              }
+            },
+            "surface": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0549019608,
+                  0.0470588235,
+                  0.0705882353
+                ],
+                "alpha": 1
+              }
+            },
+            "surface-strong": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.1019607843,
+                  0.0862745098,
+                  0.1254901961
+                ],
+                "alpha": 1
+              }
+            },
+            "surface-raised": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0784313725,
+                  0.0666666667,
+                  0.0941176471
+                ],
+                "alpha": 1
+              }
+            },
+            "border-subtle": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.8,
+                  0.6,
+                  0.8
+                ],
+                "alpha": 0.22
+              }
+            },
+            "border-strong": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.8,
+                  0.6,
+                  0.8
+                ],
+                "alpha": 0.42
+              }
+            },
+            "text-primary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1.0,
+                  0.8,
+                  0.6
+                ],
+                "alpha": 1
+              }
+            },
+            "text-secondary": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1.0,
+                  0.7019607843,
+                  0.5019607843
+                ],
+                "alpha": 1
+              }
+            },
+            "text-muted": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.7882352941,
+                  0.6274509804,
+                  0.8156862745
+                ],
+                "alpha": 1
+              }
+            },
+            "accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1.0,
+                  0.6,
+                  0.0
+                ],
+                "alpha": 1
+              }
+            },
+            "accent-soft": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1.0,
+                  0.6,
+                  0.0
+                ],
+                "alpha": 0.28
+              }
+            },
+            "on-accent": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "alpha": 1
+              }
+            },
+            "focus": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.6,
+                  0.6,
+                  1.0
+                ],
+                "alpha": 1
+              }
+            },
+            "overlay": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "alpha": 0.8
+              }
+            },
+            "danger": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1.0,
+                  0.3725490196,
+                  0.3725490196
+                ],
+                "alpha": 1
+              }
+            },
+            "danger-soft": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1.0,
+                  0.3725490196,
+                  0.3725490196
+                ],
+                "alpha": 0.2
+              }
+            },
+            "warning": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1.0,
+                  0.8,
+                  0.2
+                ],
+                "alpha": 1
+              }
+            },
+            "warning-soft": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  1.0,
+                  0.8,
+                  0.2
+                ],
+                "alpha": 0.18
+              }
+            },
+            "success": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.6,
+                  0.8666666667,
+                  0.4
+                ],
+                "alpha": 1
+              }
+            },
+            "success-soft": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.6,
+                  0.8666666667,
+                  0.4
+                ],
+                "alpha": 0.18
+              }
+            },
+            "info": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.6,
+                  0.8,
+                  1.0
+                ],
+                "alpha": 1
+              }
+            },
+            "info-soft": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.6,
+                  0.8,
+                  1.0
+                ],
+                "alpha": 0.18
+              }
+            }
+          },
+          "shadow": {
+            "raised": {
+              "$value": {
+                "color": {
+                  "colorSpace": "srgb",
+                  "components": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "alpha": 0.6
+                },
+                "offsetX": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "offsetY": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "blur": {
+                  "value": 0,
+                  "unit": "px"
+                },
+                "spread": {
+                  "value": 0,
+                  "unit": "px"
+                }
+              },
+              "$type": "shadow"
+            }
+          },
+          "radius": {
+            "$type": "dimension",
+            "card": {
+              "$value": {
+                "value": 24,
+                "unit": "px"
+              }
+            },
+            "control": {
+              "$value": {
+                "value": 18,
+                "unit": "px"
+              }
+            }
+          },
+          "scheme": {
+            "$type": "string",
+            "$value": "dark"
+          },
+          "brand": {
+            "logo": {
+              "$type": "string",
+              "$value": "dark"
+            }
+          },
+          "backdrop": {
+            "gradient": {
+              "$type": "gradient",
+              "$value": [
+                {
+                  "color": "{color.background}",
+                  "position": 0
+                },
+                {
+                  "color": "{color.background}",
+                  "position": 1
+                }
+              ]
+            },
+            "gradient-shape": {
+              "$type": "string",
+              "$value": "linear"
+            },
+            "gradient-angle": {
+              "$type": "number",
+              "$value": 180
+            },
+            "image": {
+              "$type": "string",
+              "$value": "backdrop"
+            },
+            "layout": {
+              "$type": "string",
+              "$value": "cover"
+            }
+          },
+          "card": {
+            "glass": {
+              "$type": "string",
+              "$value": "solid"
+            },
+            "glass-opacity": {
+              "$type": "string",
+              "$value": "85"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    }
+  ]
+}

@@ -4,10 +4,12 @@ The source of the Diadem themes, one folder per theme under `themes/<id>/`. Ever
 
 | Theme | Modes | What it looks like |
 |---|---|---|
+| [`diamond-dragon`](themes/diamond-dragon) | dark, light | A gemstone dragon cut in facets: icy blue and violet over deep indigo (or pale ice), with a great faceted dragon head behind the page, cut gems and sparkles. Its icon is the dragon's head. Frosted glass cards. |
 | [`echolocation`](themes/echolocation) | dark, light | Sonarr's blue on cool grey (or pale steel), with a sonar ping spreading from the top right, echoes found as blips and their trace along the bottom. Frosted glass cards, like looking through deep water. |
 | [`jelly-much`](themes/jelly-much) | dark, light | **Jelly Much?** Jellyfin's near-black (or a cool light grey) with its blue and purple, and jellyfish drifting behind the page. Tinted glass cards, so the tentacles stay crisp. |
 | [`legendary-hero`](themes/legendary-hero) | dark, light | Gold and a hero's green over forest night or parchment. A subtle backdrop of three golden triangles, faintly tinted red, blue and green, which the status colours echo. Frosted glass cards. |
 | [`little-laser`](themes/little-laser) | dark, light | Lidarr's green with laser cyan and violet (errors in magenta, never red), over a subtle backdrop of laser beams fanning across the page and the faint grooves of a record. Tinted glass cards, so the beams stay crisp. |
+| [`make-it-so`](themes/make-it-so) | one look | An LCARS-style starship console: peach text and an orange accent on black, pill-shaped controls, and a frame of rounded elbows and coloured segments down the right over a faint starfield. Solid cards, flat like a console's panels. |
 | [`on-the-radar`](themes/on-the-radar) | dark, light | Radarr's yellow on charcoal (or warm paper), over a radar scope whose sweep has picked up a few blips, each a little film frame. Tinted glass cards keep the scope's lines crisp. |
 | [`perplexed`](themes/perplexed) | dark, light | Plex-style charcoal and gold (or warm paper) over soft glows like blurred poster art, with a gold line that loses its way and ends in a question mark. Frosted glass cards. |
 | [`true-dark`](themes/true-dark) | one look | Pure black with Calomir's crimson accent, for OLED screens and dark rooms. |

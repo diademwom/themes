@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Make It So: an LCARS-style console frame down the right of the page, over a faint starfield. -->
+  <circle cx="470" cy="151" r="0.8" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="777" cy="366" r="0.8" fill="#ffffff" fill-opacity="0.42"/>
+  <circle cx="311" cy="86" r="1.6" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="132" cy="425" r="0.8" fill="#ffffff" fill-opacity="0.43"/>
+  <circle cx="914" cy="583" r="0.8" fill="#ffffff" fill-opacity="0.32"/>
+  <circle cx="575" cy="976" r="0.8" fill="#ffffff" fill-opacity="0.32"/>
+  <circle cx="193" cy="419" r="0.8" fill="#ffffff" fill-opacity="0.32"/>
+  <circle cx="812" cy="682" r="0.8" fill="#ffffff" fill-opacity="0.32"/>
+  <circle cx="926" cy="372" r="0.8" fill="#ffffff" fill-opacity="0.32"/>
+  <circle cx="898" cy="496" r="1.6" fill="#ffffff" fill-opacity="0.38"/>
+  <circle cx="675" cy="923" r="1.2" fill="#ffffff" fill-opacity="0.24"/>
+  <circle cx="1152" cy="699" r="1" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="435" cy="495" r="1.2" fill="#ffffff" fill-opacity="0.37"/>
+  <circle cx="418" cy="980" r="0.8" fill="#ffffff" fill-opacity="0.30"/>
+  <circle cx="239" cy="342" r="1.6" fill="#ffffff" fill-opacity="0.28"/>
+  <circle cx="1395" cy="78" r="1.2" fill="#ffffff" fill-opacity="0.25"/>
+  <circle cx="508" cy="497" r="1.6" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="136" cy="270" r="0.8" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="1017" cy="647" r="1.6" fill="#ffffff" fill-opacity="0.24"/>
+  <circle cx="559" cy="669" r="0.8" fill="#ffffff" fill-opacity="0.43"/>
+  <circle cx="515" cy="611" r="1.6" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="1114" cy="129" r="1" fill="#ffffff" fill-opacity="0.27"/>
+  <circle cx="1329" cy="497" r="1" fill="#ffffff" fill-opacity="0.28"/>
+  <circle cx="797" cy="883" r="1.6" fill="#ffffff" fill-opacity="0.41"/>
+  <circle cx="404" cy="415" r="1.2" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="552" cy="231" r="0.8" fill="#ffffff" fill-opacity="0.20"/>
+  <circle cx="336" cy="233" r="1.6" fill="#ffffff" fill-opacity="0.40"/>
+  <circle cx="264" cy="282" r="1" fill="#ffffff" fill-opacity="0.28"/>
+  <circle cx="535" cy="566" r="1" fill="#ffffff" fill-opacity="0.36"/>
+  <circle cx="747" cy="618" r="0.8" fill="#ffffff" fill-opacity="0.29"/>
+  <circle cx="1263" cy="952" r="1.6" fill="#ffffff" fill-opacity="0.27"/>
+  <circle cx="571" cy="482" r="1.6" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="98" cy="209" r="1" fill="#ffffff" fill-opacity="0.18"/>
+  <circle cx="871" cy="102" r="1" fill="#ffffff" fill-opacity="0.31"/>
+  <circle cx="1376" cy="614" r="0.8" fill="#ffffff" fill-opacity="0.41"/>
+  <circle cx="890" cy="149" r="1.2" fill="#ffffff" fill-opacity="0.44"/>
+  <circle cx="873" cy="474" r="0.8" fill="#ffffff" fill-opacity="0.40"/>
+  <circle cx="1440" cy="466" r="1.6" fill="#ffffff" fill-opacity="0.24"/>
+  <circle cx="209" cy="750" r="1.2" fill="#ffffff" fill-opacity="0.29"/>
+  <circle cx="1003" cy="516" r="1" fill="#ffffff" fill-opacity="0.44"/>
+  <circle cx="766" cy="147" r="0.8" fill="#ffffff" fill-opacity="0.38"/>
+  <circle cx="432" cy="643" r="0.8" fill="#ffffff" fill-opacity="0.36"/>
+  <circle cx="379" cy="367" r="1" fill="#ffffff" fill-opacity="0.26"/>
+  <circle cx="323" cy="542" r="1.2" fill="#ffffff" fill-opacity="0.34"/>
+  <circle cx="889" cy="788" r="1" fill="#ffffff" fill-opacity="0.39"/>
+  <circle cx="1187" cy="740" r="1" fill="#ffffff" fill-opacity="0.21"/>
+  <circle cx="715" cy="731" r="0.8" fill="#ffffff" fill-opacity="0.39"/>
+  <circle cx="685" cy="194" r="1.2" fill="#ffffff" fill-opacity="0.28"/>
+  <circle cx="1359" cy="988" r="1.2" fill="#ffffff" fill-opacity="0.17"/>
+  <circle cx="148" cy="470" r="1.2" fill="#ffffff" fill-opacity="0.21"/>
+  <circle cx="905" cy="900" r="0.8" fill="#ffffff" fill-opacity="0.29"/>
+  <circle cx="947" cy="800" r="0.8" fill="#ffffff" fill-opacity="0.40"/>
+  <circle cx="174" cy="389" r="1" fill="#ffffff" fill-opacity="0.29"/>
+  <circle cx="259" cy="789" r="1.2" fill="#ffffff" fill-opacity="0.18"/>
+  <circle cx="1372" cy="722" r="1.6" fill="#ffffff" fill-opacity="0.27"/>
+  <circle cx="1373" cy="725" r="1" fill="#ffffff" fill-opacity="0.45"/>
+  <circle cx="40" cy="591" r="1.6" fill="#ffffff" fill-opacity="0.39"/>
+  <circle cx="212" cy="827" r="1.6" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="508" cy="549" r="1" fill="#ffffff" fill-opacity="0.16"/>
+  <circle cx="1159" cy="726" r="0.8" fill="#ffffff" fill-opacity="0.31"/>
+  <circle cx="1354" cy="434" r="1" fill="#ffffff" fill-opacity="0.40"/>
+  <circle cx="306" cy="252" r="1.2" fill="#ffffff" fill-opacity="0.30"/>
+  <circle cx="1107" cy="326" r="1.6" fill="#ffffff" fill-opacity="0.40"/>
+  <circle cx="88" cy="740" r="1.6" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="1182" cy="517" r="1" fill="#ffffff" fill-opacity="0.31"/>
+  <circle cx="759" cy="19" r="1.6" fill="#ffffff" fill-opacity="0.38"/>
+  <circle cx="882" cy="776" r="1" fill="#ffffff" fill-opacity="0.20"/>
+  <circle cx="687" cy="725" r="0.8" fill="#ffffff" fill-opacity="0.25"/>
+  <circle cx="752" cy="555" r="0.8" fill="#ffffff" fill-opacity="0.41"/>
+  <circle cx="82" cy="191" r="0.8" fill="#ffffff" fill-opacity="0.38"/>
+  <circle cx="736" cy="562" r="0.8" fill="#ffffff" fill-opacity="0.28"/>
+  <circle cx="888" cy="506" r="1" fill="#ffffff" fill-opacity="0.36"/>
+  <circle cx="656" cy="533" r="1.6" fill="#ffffff" fill-opacity="0.30"/>
+  <circle cx="359" cy="523" r="1.2" fill="#ffffff" fill-opacity="0.43"/>
+  <circle cx="1294" cy="203" r="1.6" fill="#ffffff" fill-opacity="0.19"/>
+  <circle cx="176" cy="442" r="0.8" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="621" cy="213" r="1.2" fill="#ffffff" fill-opacity="0.39"/>
+  <circle cx="1301" cy="154" r="1.2" fill="#ffffff" fill-opacity="0.19"/>
+  <circle cx="1280" cy="968" r="1" fill="#ffffff" fill-opacity="0.37"/>
+  <circle cx="136" cy="885" r="1" fill="#ffffff" fill-opacity="0.45"/>
+  <circle cx="1207" cy="161" r="1.6" fill="#ffffff" fill-opacity="0.45"/>
+  <circle cx="586" cy="421" r="1.2" fill="#ffffff" fill-opacity="0.25"/>
+  <circle cx="1047" cy="19" r="1.6" fill="#ffffff" fill-opacity="0.28"/>
+  <circle cx="26" cy="331" r="1.2" fill="#ffffff" fill-opacity="0.30"/>
+  <circle cx="93" cy="985" r="1" fill="#ffffff" fill-opacity="0.44"/>
+  <circle cx="152" cy="266" r="0.8" fill="#ffffff" fill-opacity="0.42"/>
+  <circle cx="263" cy="756" r="1.6" fill="#ffffff" fill-opacity="0.40"/>
+  <circle cx="980" cy="946" r="1.6" fill="#ffffff" fill-opacity="0.19"/>
+  <circle cx="1333" cy="571" r="1.2" fill="#ffffff" fill-opacity="0.18"/>
+  <circle cx="83" cy="688" r="1.6" fill="#ffffff" fill-opacity="0.42"/>
+  <g opacity="0.8">
+  <path d="M 1000 110 H 1480 A 80 80 0 0 1 1560 190 V 262 H 1500 V 170 A 30 30 0 0 0 1470 140 H 1000 Z" fill="#ff9900"/>
+  <path d="M 1000 890 H 1480 A 80 80 0 0 0 1560 810 V 738 H 1500 V 830 A 30 30 0 0 1 1470 860 H 1000 Z" fill="#ff9900"/>
+  <rect x="1500" y="270" width="60" height="110" fill="#cc99cc"/>
+  <rect x="1500" y="388" width="60" height="42" fill="#ffcc99"/>
+  <rect x="1500" y="438" width="60" height="160" fill="#9999ff"/>
+  <rect x="1500" y="606" width="60" height="42" fill="#cc6666"/>
+  <rect x="1500" y="656" width="60" height="74" fill="#ffcc66"/>
+    <rect x="820" y="110" width="172" height="30" fill="#9999ff"/>
+  <rect x="736" y="110" width="76" height="30" rx="15" fill="#cc99cc"/>
+  <rect x="860" y="860" width="132" height="30" fill="#ffcc99"/>
+  <rect x="770" y="860" width="82" height="30" rx="15" fill="#9999ff"/>
+  <rect x="1380" y="152" width="84" height="16" rx="8" fill="#ffcc99"/>
+  <rect x="1300" y="152" width="72" height="16" rx="8" fill="#cc6666"/>
+  <rect x="1380" y="832" width="84" height="16" rx="8" fill="#cc99cc"/>
+  <rect x="1260" y="832" width="112" height="16" rx="8" fill="#ffcc66"/>
+  <rect x="1420" y="300" width="64" height="10" rx="5" fill="#ffcc99" fill-opacity="0.8"/>
+  <rect x="1440" y="318" width="44" height="10" rx="5" fill="#cc99cc" fill-opacity="0.8"/>
+  <rect x="1400" y="480" width="84" height="10" rx="5" fill="#9999ff" fill-opacity="0.8"/>
+  <rect x="1450" y="498" width="34" height="10" rx="5" fill="#ff9900" fill-opacity="0.8"/>
+  <rect x="1430" y="690" width="54" height="10" rx="5" fill="#ffcc66" fill-opacity="0.8"/>
+  <rect x="1410" y="708" width="74" height="10" rx="5" fill="#ffcc99" fill-opacity="0.8"/>
+  </g>
+</svg>
