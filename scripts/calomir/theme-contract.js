@@ -5,7 +5,7 @@
  * Public APIs: themeContract, DashboardTokens, THEME_MODES, ThemeMode, CARD_GLASS_MODES, CardGlassMode, CARD_OPACITY_STEPS,
  *              CardOpacityStep
  * Dependencies: @diademwom/theme-engine/runtime (no parser, safe for the browser bundle)
- * Notes: Token names come from the V2 light and dark palettes (kebab-case, as the engine requires). Adding a token makes every installed
+ * Notes: Token names come from the built-in theme's light and dark palettes (kebab-case, as the engine requires). Adding a token makes every installed
  *        theme provide it, so add tokens deliberately.
  */
 import { defineContract, token } from "@diademwom/theme-engine/runtime";
@@ -30,6 +30,8 @@ export const themeContract = defineContract({
     "color.accent": token.color(),
     "color.accent-soft": token.color(),
     "color.on-accent": token.color(),
+    // Text on danger buttons; optional (the base makes it color.on-accent).
+    "color.on-danger": token.color(),
     "color.focus": token.color(),
     "color.overlay": token.color(),
     "color.danger": token.color(),

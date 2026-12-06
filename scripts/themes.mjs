@@ -16,11 +16,8 @@ const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9
 const BUNDLE_FILE = /^(theme\.json|(backdrop|backdrop-dark|backdrop-light)\.(svg|png|jpg|webp)|(icon|icon-dark|icon-light)\.(svg|png|webp))$/;
 const GEMSTONE_KEYS = new Set(["version", "title", "description", "requires"]);
 
-/**
- * Ids that can't be used: Calomir's hidden base theme. (`calomir` itself is hosted here, as the published copy of
- * Calomir's default theme; Calomir instances keep their built-in one, which can't be replaced.)
- */
-export const RESERVED_IDS = new Set(["calomir-base"]);
+/** Ids that would collide with Calomir's built-in theme or its hidden base, which can't be replaced. */
+export const RESERVED_IDS = new Set(["calomir", "calomir-base"]);
 
 function checkGemstone(gemstone) {
   const problems = [];
@@ -56,7 +53,7 @@ export function listThemes(root) {
       const dir = join(base, id);
       const problems = [];
       if (!ID.test(id)) problems.push(`"${id}" isn't a valid theme id: 1 to 64 of a-z 0-9 - _, starting with a letter or digit.`);
-      if (RESERVED_IDS.has(id)) problems.push(`"${id}" is reserved by Calomir; pick another id.`);
+      if (RESERVED_IDS.has(id)) problems.push(`"${id}" is Calomir's own theme name; pick another id.`);
       const files = [];
       for (const name of readdirSync(dir).sort()) {
         const stat = lstatSync(join(dir, name));

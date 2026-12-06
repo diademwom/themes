@@ -5,7 +5,7 @@
 //        hidden base copied into scripts/calomir/ (npm run sync:calomir): the folder and gemstone.json rules, the
 //        bundle reader (size, images, SVG safety), every required token with the right type and nothing else
 //        (only the backdrop and icon tokens may be left out), and WCAG AA contrast in every mode, including against
-//        the backdrop gradient and on glass cards. One check goes beyond Calomir's: text on selected items (selection-contrast.mjs),
+//        the backdrop gradient, on glass cards and on Calomir's layered backgrounds (layered-contrast.js). One check goes beyond Calomir's: text on selected items (selection-contrast.mjs),
 //        which Calomir's contract doesn't cover yet. Exits 1 if any theme fails.
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -14,6 +14,7 @@ import { readThemeBundle } from "@diademwom/theme-engine/bundle";
 import { buildBundle } from "./bundle.mjs";
 import { BASE_THEME, baseTheme, OPTIONAL_TOKENS } from "./calomir/base-theme.js";
 import { glassContrastProblems } from "./calomir/card-glass.js";
+import { layeredContrastProblems } from "./calomir/layered-contrast.js";
 import { themeContract } from "./calomir/theme-contract.js";
 import { SELECTION_MINIMUM, selectionContrast } from "./selection-contrast.mjs";
 import { listThemes } from "./themes.mjs";
@@ -61,19 +62,21 @@ async function checkTheme(engine, theme) {
     return { problems: ["theme.json isn't valid JSON."], warnings: [] };
   }
   // On its own, the theme may only lack the optional tokens; the base fills those in (as in Calomir).
-  // The `calomir` theme shares its name with Calomir's protected built-in, so it's checked under another name.
-  const name = engine.isProtected(theme.id) ? `${theme.id}-candidate` : theme.id;
   const options = { file: `${theme.id}.json`, images: bundle.images };
-  const own = await engine.validate(name, document, options);
+  const own = await engine.validate(theme.id, document, options);
   const blocking = own.ok
     ? []
     : own.errors.filter((e) => !(e.code === "missing-token" && e.tokenPath !== undefined && OPTIONAL_TOKENS.has(e.tokenPath)));
   if (blocking.length > 0) return { problems: blocking.map(describe), warnings: own.warnings.map(describe) };
-  const result = await engine.validate(name, document, { ...options, extends: BASE_THEME });
+  const result = await engine.validate(theme.id, document, { ...options, extends: BASE_THEME });
   if (!result.ok) return { problems: result.errors.map(describe), warnings: result.warnings.map(describe) };
   // Glass cards: text must stay readable on the translucent card over the backdrop (as Calomir's catalog checks).
   const glass = glassContrastProblems(result.theme);
   if (glass.length > 0) return { problems: glass.map(describe), warnings: result.warnings.map(describe) };
+  // Text on Calomir's soft and layered backgrounds (selected items, notes, hovers, danger buttons): Calomir refuses a
+  // new install that fails it, and only warns for one installed before it had this check.
+  const layered = layeredContrastProblems(result.theme);
+  if (layered.length > 0) return { problems: layered.map(describe), warnings: result.warnings.map(describe) };
   // Stricter than Calomir: selected items must be readable too (see selection-contrast.mjs).
   const unreadable = selectionContrast(result.theme)
     .filter((r) => r.ratio < SELECTION_MINIMUM)

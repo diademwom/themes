@@ -5,12 +5,15 @@
  *                   visitor's own choice); report each mode's card defaults for the Appearance page; and check that
  *                   text stays readable on a translucent card laid over the backdrop gradient.
  * Public APIs: cardDeclarations, cardDefaults, glassContrastProblems, CardDefaults, GLASS_MIN_CONTRAST, CARD_CHOICES,
- *              CardChoice, CARD_OPACITY_CHOICES, isCardOpacity
+ *              CardChoice, CARD_OPACITY_CHOICES, isCardOpacity, FROSTED_LIGHTER, FROSTED_SATURATE
  * Dependencies: @diademwom/theme-engine (Theme, ColorValue, DimensionValue, GradientValue), ./theme-contract
  * Notes: The engine doesn't write ID tokens to CSS, so card.glass and card.glass-opacity are turned into numbers
  *        here; card.glass-blur is a dimension and only ever written through its validated number and unit. A card's
  *        fill is color-mix(in srgb, surface <opacity>, transparent) in styles.css, so the check composites the same
  *        way. A backdrop image can't be checked (its pixels are unknown): that's why opacity can't go below 60%.
+ *        Frosted glass is lighter than its opacity says (FROSTED_LIGHTER), with the backdrop blurred and its colours
+ *        boosted, as frosted glass is elsewhere: the blur keeps text readable, so the check composites a frosted card
+ *        over the backdrop's average colour rather than over each stop.
  */
 import { ColorValue, DimensionValue, GradientValue } from "@diademwom/theme-engine";
 import { CARD_GLASS_MODES, CARD_OPACITY_STEPS } from "./theme-contract.js";
@@ -21,6 +24,10 @@ export const CARD_OPACITY_CHOICES = CARD_OPACITY_STEPS.map(Number);
 export function isCardOpacity(value) {
     return typeof value === "number" && CARD_OPACITY_CHOICES.includes(value);
 }
+/** How much lighter a frosted card's fill is than its opacity (85% → 50%). styles.css uses the same number. */
+export const FROSTED_LIGHTER = 0.35;
+/** The colour boost frosted glass gives the blurred backdrop. styles.css uses the same filter. */
+export const FROSTED_SATURATE = 1.8;
 /** WCAG AA for normal text, as Calomir's contract asks of text on surfaces. */
 export const GLASS_MIN_CONTRAST = 4.5;
 /** The text tokens a card shows, all of which must stay readable on glass. */
@@ -56,8 +63,10 @@ export function cardDeclarations(theme, input) {
         `--card-theme-glass: ${glass === "solid" ? "0" : "1"}`,
         `--card-theme-opacity: ${String(opacityOf(tokens) / 100)}`,
         `--card-theme-blur: ${glass === "frosted" ? blur : "0px"}`,
-        `--card-theme-filter: ${glass === "frosted" ? `blur(${blur})` : "none"}`,
+        `--card-theme-filter: ${glass === "frosted" ? `blur(${blur}) saturate(${String(FROSTED_SATURATE)})` : "none"}`,
         `--card-theme-frost: ${glass === "frosted" ? "1" : "0"}`,
+        // The theme's blur, for a visitor who picks frosted glass whatever the theme asks for.
+        `--card-glass-blur: ${blur}`,
     ].map((declaration) => `  ${declaration};\n`).join("");
 }
 /** Each mode's card defaults ("default" for a theme without modes). */
@@ -89,9 +98,15 @@ function underlays(tokens) {
     const stops = gradient instanceof GradientValue ? gradient.stops.map((stop) => over(stop.color, background)) : [];
     return [background, ...stops];
 }
+/** The average of opaque colours, in gamma-encoded sRGB (roughly what a wide blur leaves). */
+function average(colors) {
+    const channels = colors.map((color) => color.toSrgb());
+    const mean = (index) => channels.reduce((sum, channel) => sum + (channel[index] ?? 0), 0) / channels.length;
+    return new ColorValue("srgb", [mean(0), mean(1), mean(2)]);
+}
 /**
  * For every mode whose cards are glass: each card text colour on the translucent card, laid over the page background
- * and every backdrop gradient stop, must reach GLASS_MIN_CONTRAST. Returns one problem per failing mode and text.
+ * and every backdrop gradient stop (frosted: over their average), must reach GLASS_MIN_CONTRAST. Returns one problem per failing mode and text.
  */
 export function glassContrastProblems(theme) {
     const problems = [];
@@ -100,18 +115,21 @@ export function glassContrastProblems(theme) {
         if (glassOf(tokens) === "solid") {
             continue;
         }
-        const opacity = opacityOf(tokens) / 100;
+        const frosted = glassOf(tokens) === "frosted";
+        const opacity = opacityOf(tokens) / 100 - (frosted ? FROSTED_LIGHTER : 0);
         const surface = tokens["color.surface"];
         // color-mix(in srgb, surface p%, transparent) keeps the colour and scales its alpha.
         const fill = new ColorValue("srgb", surface.toSrgb(), surface.alpha * opacity);
-        const cards = underlays(tokens).map((under) => over(fill, under));
+        // Behind frosted glass, the blur blends the backdrop into its average; tinted glass shows each part sharp.
+        const behind = frosted ? [average(underlays(tokens))] : underlays(tokens);
+        const cards = behind.map((under) => over(fill, under));
         for (const path of CARD_TEXT) {
             const lowest = Math.min(...cards.map((card) => contrast(over(tokens[path], card), card)));
             if (lowest < GLASS_MIN_CONTRAST) {
                 problems.push({
                     tokenPath: "card.glass-opacity",
                     variant: variant.id,
-                    message: `${path} on a ${String(Math.round(opacity * 100))}% glass card over the backdrop has a contrast ratio of ${lowest.toFixed(2)}:1 in variant "${variant.id}"; the minimum is ${String(GLASS_MIN_CONTRAST)}:1. Raise card.glass-opacity or change the colours.`,
+                    message: `${path} on a ${frosted ? "frosted" : "tinted"} glass card (${String(Math.round(opacity * 100))}% fill) over the backdrop has a contrast ratio of ${lowest.toFixed(2)}:1 in variant "${variant.id}"; the minimum is ${String(GLASS_MIN_CONTRAST)}:1. Raise card.glass-opacity or change the colours.`,
                 });
             }
         }
