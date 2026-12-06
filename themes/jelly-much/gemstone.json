@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "title": "Jelly Much?",
+  "description": "Jellyfin's near-black with its blue and purple, and jellyfish drifting behind the page. Dark and light modes. Tinted glass cards keep the tentacles crisp behind them.",
+  "requires": { "calomir": "1.1.0-alpha.6" }
+}

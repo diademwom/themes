@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "title": "Echolocation",
+  "description": "Sonarr's blue on cool grey (or a pale steel light mode), with a sonar ping spreading across the page, echoes found as blips and their trace along the bottom. Dark and light modes. Frosted glass cards, like looking through deep water.",
+  "requires": { "calomir": "1.1.0-alpha.6" }
+}

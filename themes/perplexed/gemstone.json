@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "title": "Perplexed",
+  "description": "Plex-style charcoal and gold over soft glows like blurred poster art, with a gold line that loses its way and ends in a question mark. Dark and light modes. Frosted glass cards.",
+  "requires": { "calomir": "1.1.0-alpha.6" }
+}

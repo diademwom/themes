@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "title": "On the Radar",
+  "description": "Radarr's yellow on charcoal (or warm paper in light mode), over a radar scope whose sweep has picked up a few blips, each a little film frame. Dark and light modes. Tinted glass cards keep the scope's lines crisp.",
+  "requires": { "calomir": "1.1.0-alpha.6" }
+}
