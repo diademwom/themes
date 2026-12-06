@@ -648,7 +648,10 @@
             },
             "card": {
               "glass": {
-                "$value": "solid"
+                "$value": "tinted"
+              },
+              "glass-opacity": {
+                "$value": "85"
               }
             }
           }

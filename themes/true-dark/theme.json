@@ -139,6 +139,17 @@
                 "alpha": 1
               }
             },
+            "on-danger": {
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "alpha": 1
+              }
+            },
             "focus": {
               "$value": {
                 "colorSpace": "srgb",

@@ -1,6 +1,0 @@
-{
-  "version": "1.1.0",
-  "title": "Calomir",
-  "description": "Calomir's default theme, with dark and light modes and the Calomir logo as its icon. 1.1.0: readable selected items in dark mode.",
-  "requires": { "calomir": "1.1.0-alpha.2" }
-}
