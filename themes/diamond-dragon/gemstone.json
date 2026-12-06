@@ -1,6 +1,0 @@
-{
-  "version": "1.0.0",
-  "title": "Diamond Dragon",
-  "description": "A gemstone dragon cut in facets: icy blue and violet over deep indigo (or pale ice in light mode), with a great faceted dragon head behind the page, cut gems and sparkles. Its icon is the dragon's head. Dark and light modes. Frosted glass cards, like light through a gem.",
-  "requires": { "calomir": "1.1.0-alpha.6" }
-}
