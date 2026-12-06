@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <!-- Legendary Hero: three golden triangles, faintly tinted red, blue and green, with a soft glow and light rays. -->
+  <!-- No viewBox, so the backdrop fills the window. The art is shown through the "wide" view (as a 1600x1000
+       picture), or on portrait screens through the "tall" view, centred on the motif so phones see it too. -->
+  <style>.tall { display: none; } @media (max-aspect-ratio: 4/5) { .wide { display: none; } .tall { display: inline; } }</style>
   <defs>
     <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0" stop-color="#e8c35a" stop-opacity="0.16"/>
@@ -18,8 +21,8 @@
       <stop offset="0" stop-color="#f0cd6a" stop-opacity="0.11"/>
       <stop offset="1" stop-color="#4fbf6a" stop-opacity="0.07"/>
     </linearGradient>
-  </defs>
-
+  
+    <g id="art">
   <!-- Soft halo behind the triangles -->
   <circle cx="1150" cy="500" r="430" fill="url(#halo)"/>
 
@@ -52,4 +55,8 @@
     <circle cx="1230" cy="820" r="1.4"/>
     <circle cx="1020" cy="860" r="1.1"/>
   </g>
+    </g>
+  </defs>
+  <svg class="wide" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#art"/></svg>
+  <svg class="tall" viewBox="790 -537 720 1560" preserveAspectRatio="xMidYMid slice"><use href="#art"/></svg>
 </svg>

@@ -36,6 +36,7 @@ How themes work (tokens, modes, backdrops, icons, bundles) is in Calomir's [docs
    - `theme.json`: the theme, in the DTCG format Calomir uses;
    - optionally its images: `backdrop`, `backdrop-dark`, `backdrop-light` (`.svg`, `.png`, `.jpg`, `.webp`) and `icon`, `icon-dark`, `icon-light` (`.svg`, `.png`, `.webp`). Nothing else may be in the folder;
    - `gemstone.json`: `version`, `title`, an optional `description`, and `requires` with the oldest Calomir the theme works with, e.g. `{ "calomir": "1.1.0-alpha.2" }` (the first version that installs themes from a repository). A theme with glass cards (`card.glass`) needs `1.1.0-alpha.6`, and one that sets `color.on-danger` needs `1.1.0-alpha.7`, the first Calomirs that have them. Calomir shows the theme as incompatible on anything older.
+   - A backdrop with a `cover` layout is centred and cropped to the window's shape, so a fixed-size picture loses its edges on wide windows and most of its width on phones. Give the SVG no `viewBox` (`width="100%" height="100%"`) so it fills the window, and place the art inside it: either from the window's edges (see `make-it-so`), or as a wide and a tall view of the same drawing switched by a `max-aspect-ratio` media query (see `legendary-hero`).
 2. Run `npm run check`.
 3. Add it to the table above.
 

@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <!-- Perplexed: soft glows like blurred poster art, and a gold line that loses its way and ends in a question mark. -->
+  <!-- No viewBox, so the backdrop fills the window. The art is shown through the "wide" view (as a 1600x1000
+       picture), or on portrait screens through the "tall" view, centred on the motif so phones see it too. -->
+  <style>.tall { display: none; } @media (max-aspect-ratio: 4/5) { .wide { display: none; } .tall { display: inline; } }</style>
   <defs>
     <radialGradient id="g0" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e5a00d" stop-opacity="0.2"/><stop offset="0.45" stop-color="#e5a00d" stop-opacity="0.090"/><stop offset="1" stop-color="#e5a00d" stop-opacity="0"/></radialGradient>
     <radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2b7aa0" stop-opacity="0.22"/><stop offset="0.45" stop-color="#2b7aa0" stop-opacity="0.099"/><stop offset="1" stop-color="#2b7aa0" stop-opacity="0"/></radialGradient>
@@ -10,7 +13,8 @@
       <stop offset="0.25" stop-color="#e5a00d" stop-opacity="0.3"/>
       <stop offset="1" stop-color="#e5a00d" stop-opacity="0.3"/>
     </linearGradient>
-  </defs>
+  
+    <g id="art">
   <ellipse cx="280" cy="170" rx="620" ry="480" fill="url(#g0)"/>
   <ellipse cx="1380" cy="840" rx="700" ry="520" fill="url(#g1)"/>
   <ellipse cx="1180" cy="120" rx="460" ry="340" fill="url(#g2)"/>
@@ -18,4 +22,8 @@
   <path d="M -40 760 C 160 700 260 820 420 760 S 600 560 520 520 S 380 640 470 700 S 760 760 840 640 S 760 420 680 470 S 700 640 860 640 S 1080 560 1120 470 S 1060 330 1180 300 C 1290 270 1380 330 1370 420 C 1360 500 1270 520 1260 600 L 1258 650" fill="none" stroke="#e5a00d" stroke-opacity="0.04" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M -40 760 C 160 700 260 820 420 760 S 600 560 520 520 S 380 640 470 700 S 760 760 840 640 S 760 420 680 470 S 700 640 860 640 S 1080 560 1120 470 S 1060 330 1180 300 C 1290 270 1380 330 1370 420 C 1360 500 1270 520 1260 600 L 1258 650" fill="none" stroke="url(#line)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="1258" cy="712" r="9" fill="#e5a00d" fill-opacity="0.3"/>
+    </g>
+  </defs>
+  <svg class="wide" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#art"/></svg>
+  <svg class="tall" viewBox="900 -301 600 1300" preserveAspectRatio="xMidYMid slice"><use href="#art"/></svg>
 </svg>

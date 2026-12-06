@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <!-- On the Radar: a radar scope off the bottom right, its sweep, and blips that are little film frames (Radarr). -->
+  <!-- No viewBox, so the backdrop fills the window. The art is shown through the "wide" view (as a 1600x1000
+       picture), or on portrait screens through the "tall" view, centred on the motif so phones see it too. -->
+  <style>.tall { display: none; } @media (max-aspect-ratio: 4/5) { .wide { display: none; } .tall { display: inline; } }</style>
   <defs>
     <radialGradient id="scope" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a87700" stop-opacity="0.070"/><stop offset="1" stop-color="#a87700" stop-opacity="0"/></radialGradient>
     <radialGradient id="blip" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a87700" stop-opacity="0.250"/><stop offset="1" stop-color="#a87700" stop-opacity="0"/></radialGradient>
-  </defs>
+  
+    <g id="art">
   <circle cx="1220" cy="720" r="640" fill="url(#scope)"/>
   <path d="M 1220 720 L 1587.1 195.7 A 640 640 0 0 1 1631.4 229.7 Z" fill="#a87700" fill-opacity="0.1400"/>
   <path d="M 1220 720 L 1540.0 165.7 A 640 640 0 0 1 1587.1 195.7 Z" fill="#a87700" fill-opacity="0.1207"/>
@@ -124,4 +128,8 @@
   <circle cx="1300" cy="1000" r="41.8" fill="url(#blip)" opacity="0.30"/>
   <rect x="1285.7" y="989.0" width="28.6" height="22.0" rx="3.3" fill="none" stroke="#a87700" stroke-opacity="0.15" stroke-width="1.6"/>
   <g fill="#a87700" fill-opacity="0.15"><rect x="1288.5" y="992.3" width="2.9" height="2.9" rx="0.6"/><rect x="1308.7" y="992.3" width="2.9" height="2.9" rx="0.6"/><rect x="1288.5" y="998.0" width="2.9" height="2.9" rx="0.6"/><rect x="1308.7" y="998.0" width="2.9" height="2.9" rx="0.6"/><rect x="1288.5" y="1003.7" width="2.9" height="2.9" rx="0.6"/><rect x="1308.7" y="1003.7" width="2.9" height="2.9" rx="0.6"/></g>
+    </g>
+  </defs>
+  <svg class="wide" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#art"/></svg>
+  <svg class="tall" viewBox="900 -142 640 1390" preserveAspectRatio="xMidYMid slice"><use href="#art"/></svg>
 </svg>
