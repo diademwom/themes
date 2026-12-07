@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "title": "Make It So",
   "description": "An LCARS-style starship console: peach text and an orange accent on black, pill-shaped controls, and a frame of rounded elbows and coloured segments down the right of the page over a faint starfield. One look (no light mode). Solid cards, flat like a console's panels.",
   "requires": { "calomir": "1.1.0-alpha.6" }
