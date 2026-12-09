@@ -2,6 +2,8 @@
 
 The source of the Diadem themes, one folder per theme under `themes/<id>/`. Every theme is checked with Calomir's own install checks and published through [Rawn](https://github.com/diademwom/Rawn), the gemstone repository that apps such as [Calomir](https://github.com/Shalar/Calomir) install from.
 
+**See them in the [theme gallery](https://diademwom.github.io/Rawn/themes/):** every theme in Calomir, in dark and light, on a desktop and a phone.
+
 | Theme | Modes | What it looks like |
 |---|---|---|
 | [`echolocation`](themes/echolocation) | dark, light | Sonarr's blue on cool grey (or pale steel), with a sonar ping spreading from the top right, echoes found as blips and their trace along the bottom. Frosted glass cards, like looking through deep water. |
@@ -22,6 +24,7 @@ npm install
 npm run check      # run Calomir's install checks on every theme
 npm run package    # write dist/<id>-<version>.zip
 npm run preview -- true-dark   # write dist/preview/true-dark.html: a mock dashboard in each mode
+npm run screenshots -- true-dark   # the gallery's screenshots, taken in the real Calomir (below)
 ```
 
 `npm run check -- true-dark` checks just one. The preview uses the CSS Calomir would generate for the theme, backdrop included, so it shows how a theme looks; the check only says whether Calomir would accept it. A zip from `dist/` can be installed in Calomir under **Settings → Appearance → Themes → Install a theme** to try it out.
@@ -65,3 +68,10 @@ This repository has two licences, like Rawn:
 - **Themes** (everything under `themes/`) are under [CC BY 4.0](LICENSE-ASSETS), unless a theme's own folder says otherwise. Credit them as "Shalar / Rawn".
 
 `scripts/calomir/` is generated from [Calomir](https://github.com/Shalar/Calomir) (AGPL-3.0-or-later) and used only to check themes; its author relicenses these copies under the MIT License.
+
+## Screenshots for the gallery
+
+`npm run screenshots -- <id>…` (or `--all`) takes each theme's screenshots in the real Calomir: the demo image pinned in [`screenshots.json`](screenshots.json), with Home dressed by `scripts/screenshots/stage.mjs` (a homelab menu, and Recently added, a calendar, Downloads and Now playing reading small fake services with made-up titles and generated posters). For every mode of the theme it takes Home and Settings with a dialog open, on a desktop (1440×900) and a phone (412×915), at 2× pixels, as WebP in `dist/previews/<id>/<version>/` with `shots.json` listing them. It needs Docker and Playwright's Chromium (`npx playwright install chromium`), and ports 18600 (the demo; `SCREENSHOT_PORT` changes it), 18490–18493 and 18610–18611 free.
+
+On `main`, CI does this for every theme it publishes and pushes the screenshots to Rawn's `previews/themes/` with the theme, which puts them in the gallery. To retake every theme in a newer Calomir, change `image` (and `calomir`) in `screenshots.json` to that release's demo image, push, and run the CI workflow by hand with **Retake every theme's screenshots**. A new Calomir release never retakes them on its own.
+

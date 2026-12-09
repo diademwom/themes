@@ -1,0 +1,5 @@
+{
+  "image": "ghcr.io/shalar/calomir@sha256:4d4c1957507e6f1c0c17d756aac72a2b9fffdd8d206d89788b34faabdbc93582",
+  "calomir": "1.1.0-alpha.14",
+  "note": "The Calomir demo image the gallery's screenshots are taken in (scripts/screenshots.mjs). To retake every theme in a newer Calomir, change image (and calomir, its version) and run the CI workflow by hand with \"retake all\"."
+}

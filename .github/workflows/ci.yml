@@ -1,6 +1,9 @@
 # Checks every push and pull request: every theme goes through Calomir's own install checks (scripts/calomir/).
 # On main, then publishes each theme whose gemstone.json version went up to the Rawn repository, whose own workflow
-# signs it and puts it on GitHub Pages.
+# signs it and puts it on GitHub Pages, with screenshots of it for Rawn's theme gallery: taken in the Calomir demo
+# pinned in screenshots.json (scripts/screenshots.mjs) and pushed to Rawn's previews/themes/ in the same commit.
+# Run it by hand with "Retake every theme's screenshots" after changing the pin, to retake them all in that Calomir.
+# A screenshot run that fails never holds back a theme: the theme is published and keeps its older screenshots.
 # Needs: the same diademwom GitHub App the widgets repository uses, installed on Rawn with Contents: read and write.
 #        Its app ID goes in the RAWN_APP_ID secret and its private key in the RAWN_APP_PRIVATE_KEY secret (repository
 #        or organisation secrets). A push made with an app token starts Rawn's publish workflow (one made with this
@@ -11,6 +14,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      retake:
+        description: "Retake every theme's screenshots (in the Calomir demo pinned in screenshots.json)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -84,16 +92,40 @@ jobs:
           repository: diademwom/Rawn
           token: ${{ steps.app.outputs.token }}
           path: rawn
+      # Which themes get new screenshots: those about to be published, or all of them when asked to retake.
+      - id: pending
+        run: node scripts/publish-to-rawn.mjs rawn --pending
+      - id: which
+        env:
+          RETAKE: ${{ github.event_name == 'workflow_dispatch' && inputs.retake }}
+          PENDING: ${{ steps.pending.outputs.pending }}
+        run: |
+          if [ "$RETAKE" = "true" ]; then echo "themes=--all" >> "$GITHUB_OUTPUT"; else echo "themes=$PENDING" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.which.outputs.themes != ''
+        run: npx playwright install --with-deps chromium
+      - if: steps.which.outputs.themes != ''
+        continue-on-error: true
+        run: npm run screenshots -- ${{ steps.which.outputs.themes }}
       - id: copy
         run: node scripts/publish-to-rawn.mjs rawn
-      - if: steps.copy.outputs.published != ''
+      - id: previews
+        if: steps.which.outputs.themes != ''
+        run: node scripts/previews-to-rawn.mjs rawn ${{ steps.which.outputs.themes }}
+      - if: steps.copy.outputs.published != '' || steps.previews.outputs.previews != ''
         working-directory: rawn
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          PUBLISHED: ${{ steps.copy.outputs.published }}
+          PREVIEWS: ${{ steps.previews.outputs.previews }}
         run: |
           git config user.name "$BOT"
           git config user.email "$(gh api "/users/$BOT" --jq .id)+$BOT@users.noreply.github.com"
-          git add packages/themes
-          git commit -m "Publish ${{ steps.copy.outputs.published }}" -m "From diademwom/themes@${{ github.sha }}"
+          git add -A packages/themes
+          if [ -d previews/themes ]; then git add -A previews/themes; fi
+          title="Publish $PUBLISHED"
+          if [ -z "$PUBLISHED" ]; then title="Screenshots of $PREVIEWS"; fi
+          body="From diademwom/themes@${{ github.sha }}"
+          if [ -n "$PUBLISHED" ] && [ -n "$PREVIEWS" ]; then body="$body; screenshots of $PREVIEWS"; fi
+          git commit -m "$title" -m "$body"
           git push origin HEAD:main
