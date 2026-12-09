@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Purpose: Takes the gallery's screenshots of each theme in the real Calomir: the demo image pinned in
 //          screenshots.json, dressed by scripts/screenshots/stage.mjs, with this repository's theme installed.
-// Usage: npm run screenshots -- perplexed true-dark     (some themes)
-//        npm run screenshots -- --all                   (every theme)
+// Usage: npm run screenshots -- perplexed true-dark     (some themes; "calomir" is Calomir's built-in theme)
+//        npm run screenshots -- --all                   (every theme, Calomir's built-in one included)
 //        npm run screenshots -- --all --image ghcr.io/shalar/calomir@sha256:…   (another Calomir)
 // Output: dist/previews/<id>/<version>/: home-desktop-<mode>.webp, home-phone-<mode>.webp,
 //         settings-desktop-<mode>.webp, settings-phone-<mode>.webp, and shots.json listing them. <mode> is dark and
@@ -29,7 +29,18 @@ const imageAt = args.indexOf("--image");
 const image = imageAt >= 0 ? args[imageAt + 1] : config.image;
 const wanted = args.filter((arg, index) => !arg.startsWith("--") && !(imageAt >= 0 && index === imageAt + 1));
 const all = args.includes("--all");
-const themes = listThemes(root).filter((theme) => all || wanted.includes(theme.id));
+/**
+ * Calomir's own theme, built into every instance (so it isn't in this repository or Rawn): photographed too, without
+ * installing anything, under the pinned Calomir's version.
+ */
+const BUILTIN = {
+  id: "calomir", builtin: true, problems: [],
+  gemstone: { version: config.calomir, title: "Calomir", description: "Calomir's own theme, built into every instance: a crimson accent on deep indigo, or on light grey in light mode. Solid cards." },
+};
+const themes = [
+  ...(all || wanted.includes(BUILTIN.id) ? [BUILTIN] : []),
+  ...listThemes(root).filter((theme) => all || wanted.includes(theme.id)),
+];
 if (themes.length === 0) {
   console.error("Usage: npm run screenshots -- <theme id>… | --all [--image <ref>]");
   process.exit(1);
@@ -171,8 +182,10 @@ try {
     const out = join(root, "dist", "previews", theme.id, version);
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
-    const installed = await admin.request.post("/api/admin/themes/bundle", { data: { name: theme.id, data: Buffer.from(buildBundle(theme)).toString("base64") } });
-    if (!installed.ok()) throw new Error(`Installing ${theme.id}: ${installed.status()} ${await installed.text()}`);
+    if (theme.builtin !== true) {
+      const installed = await admin.request.post("/api/admin/themes/bundle", { data: { name: theme.id, data: Buffer.from(buildBundle(theme)).toString("base64") } });
+      if (!installed.ok()) throw new Error(`Installing ${theme.id}: ${installed.status()} ${await installed.text()}`);
+    }
     const view = await (await admin.request.get("/api/appearance")).json();
     const modes = (view.themes.find((candidate) => candidate.name === theme.id)?.modes ?? []).filter((mode) => mode === "dark" || mode === "light");
     const shots = [];
@@ -207,7 +220,7 @@ try {
         await page.close();
       }
     }
-    writeFileSync(join(out, "shots.json"), `${JSON.stringify({ theme: theme.id, version, title: theme.gemstone.title, calomir: image, shots }, null, 2)}\n`);
+    writeFileSync(join(out, "shots.json"), `${JSON.stringify({ theme: theme.id, version, title: theme.gemstone.title, ...(theme.builtin === true ? { builtin: true, description: theme.gemstone.description } : {}), calomir: image, shots }, null, 2)}\n`);
     console.log(`${theme.id} ${version}: ${shots.length} shots, ${Math.round(shots.reduce((sum, shot) => sum + shot.bytes, 0) / 1024)} KB`);
   }
 } finally {
