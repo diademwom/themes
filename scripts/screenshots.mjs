@@ -147,6 +147,8 @@ try {
     const packages = await (await admin.request.get("/api/admin/widget-packages")).json();
     return ["recently-added", "downloads", "now-playing"].every((id) => packages.some((pkg) => pkg.manifest?.id === id && pkg.enabled));
   });
+  // …and adds its calendar to Home after that; dressing Home before it exists would leave it at the end, as a month.
+  await waitFor("the demo's calendar", async () => (await (await admin.request.get("/api/admin/widgets")).json()).some((widget) => widget.type === "calendar"));
   await stage(admin.request, fakes);
   const state = await admin.storageState();
   const contexts = {};
